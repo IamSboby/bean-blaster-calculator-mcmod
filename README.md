@@ -1,8 +1,8 @@
 # Bean Blaster Calculator
 
 [![GitHub release](https://img.shields.io/github/v/release/IamSboby/bean-blaster-calculator-mcmod?style=flat&color=181717)](https://github.com/IamSboby/bean-blaster-calculator-mcmod/releases)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62B47A?style=flat&logo=minecraft&logoColor=white)](https://minecraft.net)
-[![Fabric](https://img.shields.io/badge/Fabric_Loader-0.16.9+-DBB589?style=flat)](https://fabricmc.net)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.11-62B47A?style=flat&logo=minecraft&logoColor=white)](https://minecraft.net)
+[![Fabric](https://img.shields.io/badge/Fabric_Loader-0.18.4+-DBB589?style=flat)](https://fabricmc.net)
 [![License](https://img.shields.io/github/license/IamSboby/bean-blaster-calculator-mcmod?style=flat&label=License)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Reversal_-5865F2?style=flat&logo=discord&logoColor=white)](https://discord.gg/jxQtq3XBKv)
 
@@ -78,7 +78,7 @@ or:
 /beanblaster help
 ```
 
-Shows the available commands and explains how to use the mod.
+Shows the available commands and explains how to use the mod. Running `/bb` or `/beanblaster` without arguments also shows help.
 
 ## Output format
 
@@ -140,24 +140,19 @@ Example structure:
 
 ```json
 {
-  "singleplayer:New World": {
-    "minecraft:overworld": {
-      "x": 0,
-      "y": 64,
-      "z": 0
-    }
-  },
-  "multiplayer:play.example.net": {
-    "minecraft:overworld": {
-      "x": 1200,
-      "y": 64,
-      "z": -900
+  "version": 1,
+  "setups": {
+    "singleplayer:New World": {
+      "minecraft:overworld": { "x": 0, "y": 64, "z": 0 }
+    },
+    "multiplayer:play.example.net": {
+      "minecraft:overworld": { "x": 1200, "y": 64, "z": -900 }
     }
   }
 }
 ```
 
-If the config file is missing, the mod creates a new one automatically when setup is saved.
+If the config file is missing, the mod creates a new one automatically at startup.
 
 ## Installation
 
@@ -166,7 +161,7 @@ Install the mod on the client only.
 Required:
 
 - Minecraft 1.21.11
-- Fabric Loader
+- Fabric Loader 0.18.4 or newer compatible build
 - Fabric API
 - Java 21
 
@@ -209,11 +204,11 @@ bean-blaster-calculator-1.0.16.jar
 
 - Minecraft: 1.21.11
 - Java: 21
-- Fabric Loader: 0.18.x or newer compatible 1.21.11 builds
+- Fabric Loader: 0.18.4 or newer compatible 1.21.11 builds
 - Fabric API: compatible with Minecraft 1.21.11
 - Side: client only
 
-This mod does not require the server to install anything.
+This mod does not require the server to install anything. Versions older than 1.21.11 are not supported. Later versions require separate validation; the current JAR targets exactly 1.21.11.
 
 ## Known limitations
 
@@ -241,7 +236,7 @@ Albuz999
 ## Website
 
 ```text
-https://modrinth.com/mod/bean-blaster-calc
+https://modrinth.com/mod/bean-blaster-calculator
 ```
 
 ## License

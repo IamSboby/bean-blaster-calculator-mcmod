@@ -3,6 +3,7 @@ package com.beanblaster.command;
 import com.beanblaster.calculation.BeanBlasterCalculator;
 import com.beanblaster.config.ConfigManager;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.CommandDispatcher;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.block.Blocks;
@@ -31,8 +32,13 @@ public final class BlasterCommand {
     }
 
     public static void register() {
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(
-                literal("blaster")
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> registerCommands(dispatcher));
+    }
+
+    static void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher) {
+        var root = dispatcher.register(
+                literal("bb")
+                        .executes(context -> help(context.getSource()))
                         .then(literal("setup")
                                 .executes(context -> setup(context.getSource())))
                         .then(literal("help")
@@ -58,7 +64,10 @@ public final class BlasterCommand {
                                                 IntegerArgumentType.getInteger(context, "x"),
                                                 IntegerArgumentType.getInteger(context, "z")
                                         ))))
-        ));
+        );
+        dispatcher.register(literal("beanblaster")
+                .executes(context -> help(context.getSource()))
+                .redirect(root));
     }
 
     private static int setup(FabricClientCommandSource source) {
@@ -114,9 +123,9 @@ public final class BlasterCommand {
             sendWarning(source, "Bean Blaster setup has not been completed for this world, server, or dimension.");
             source.sendFeedback(Text.literal("Look directly at the blaster's magma block and run:")
                     .formatted(Formatting.GRAY));
-            source.sendFeedback(Text.literal("  ").append(commandText("/blaster setup", true)));
+            source.sendFeedback(Text.literal("  ").append(commandText("/bb setup", true)));
             source.sendFeedback(Text.literal("For complete instructions, run:").formatted(Formatting.GRAY));
-            source.sendFeedback(Text.literal("  ").append(commandText("/blaster help", true)));
+            source.sendFeedback(Text.literal("  ").append(commandText("/bb help", true)));
             return 0;
         }
 
@@ -183,22 +192,22 @@ public final class BlasterCommand {
 
         source.sendFeedback(Text.literal("1. Look directly at the launcher's magma block:")
                 .formatted(Formatting.GRAY));
-        source.sendFeedback(Text.literal("  ").append(commandText("/blaster setup", true)));
+        source.sendFeedback(Text.literal("  ").append(commandText("/bb setup", true)));
 
         source.sendFeedback(Text.literal("2. Enter the target X and Z coordinates:")
                 .formatted(Formatting.GRAY));
-        source.sendFeedback(Text.literal("  ").append(commandText("/blaster 1250 -840", false)));
+        source.sendFeedback(Text.literal("  ").append(commandText("/bb 1250 -840", false)));
 
         source.sendFeedback(Text.literal("3. Load the displayed amounts into the named dispensers.")
                 .formatted(Formatting.GRAY));
         source.sendFeedback(Text.empty());
 
         source.sendFeedback(Text.literal("Commands:").formatted(Formatting.GOLD));
-        source.sendFeedback(Text.literal("  /blaster setup").formatted(Formatting.AQUA)
+        source.sendFeedback(Text.literal("  /bb setup").formatted(Formatting.AQUA)
                 .append(Text.literal(" — save the magma block").formatted(Formatting.GRAY)));
-        source.sendFeedback(Text.literal("  /blaster <x> <z>").formatted(Formatting.AQUA)
+        source.sendFeedback(Text.literal("  /bb <x> <z>").formatted(Formatting.AQUA)
                 .append(Text.literal(" — calculate dispenser loads").formatted(Formatting.GRAY)));
-        source.sendFeedback(Text.literal("  /blaster help").formatted(Formatting.AQUA)
+        source.sendFeedback(Text.literal("  /bb help").formatted(Formatting.AQUA)
                 .append(Text.literal(" — show this help").formatted(Formatting.GRAY)));
         source.sendFeedback(Text.literal("Saved in config/" + ConfigManager.FILE_NAME)
                 .formatted(Formatting.DARK_GRAY));
@@ -209,7 +218,7 @@ public final class BlasterCommand {
     private static void sendSetupError(FabricClientCommandSource source) {
         sendError(source, "You must look directly at the Bean Blaster's magma block.");
         source.sendFeedback(Text.literal("Then run: ").formatted(Formatting.GRAY)
-                .append(commandText("/blaster setup", true)));
+                .append(commandText("/bb setup", true)));
     }
 
     private static void sendDispenser(
